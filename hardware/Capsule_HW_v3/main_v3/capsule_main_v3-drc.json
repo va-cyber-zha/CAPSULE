@@ -1,0 +1,343 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-17T06:26:24",
+    "ignored_checks": [
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.9",
+    "schematic_parity": [
+        {
+            "description": "Fuse:Fuse_1812_4532Metric doesn't match symbol's footprint filters (*polyfuse* *PTC*)",
+            "items": [
+                {
+                    "description": "Footprint F1",
+                    "pos": {
+                        "x": 118.0,
+                        "y": 112.6
+                    },
+                    "uuid": "bec2e63a-6dbd-4f56-bc81-777a9605fda5"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Connector_JST:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal doesn't match symbol's footprint filters (Connector*:*_1x??_*)",
+            "items": [
+                {
+                    "description": "Footprint J8",
+                    "pos": {
+                        "x": 196.4,
+                        "y": 184.5
+                    },
+                    "uuid": "d1b229e3-6c5a-41cc-a0a5-14371d3a096a"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal doesn't match symbol's footprint filters (Connector*:*_1x??_*)",
+            "items": [
+                {
+                    "description": "Footprint J9",
+                    "pos": {
+                        "x": 196.6,
+                        "y": 151.6
+                    },
+                    "uuid": "53a70c05-864c-476a-b6bd-06eeb62addc2"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        }
+    ],
+    "source": "capsule_main_v3.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 198.0
+                    },
+                    "uuid": "d79ff45b-9572-45a2-b268-34c440d7ba2b"
+                },
+                {
+                    "description": "Segment of J1 on F.Silkscreen",
+                    "pos": {
+                        "x": 98.29,
+                        "y": 110.04
+                    },
+                    "uuid": "9bf00582-9be9-4fe9-aa4f-484d369f39e8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Segment on Edge.Cuts",
+                    "pos": {
+                        "x": 100.0,
+                        "y": 198.0
+                    },
+                    "uuid": "d79ff45b-9572-45a2-b268-34c440d7ba2b"
+                },
+                {
+                    "description": "Segment of J1 on F.Silkscreen",
+                    "pos": {
+                        "x": 98.29,
+                        "y": 120.16
+                    },
+                    "uuid": "8203f800-bddb-41d3-a2f6-7b7d5976d569"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [/FLASH_MISO] on B.Cu, length 2.5000 mm",
+                    "pos": {
+                        "x": 170.8,
+                        "y": 155.0
+                    },
+                    "uuid": "637b934d-8099-42aa-ab04-02f06fc89d46"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/FLASH_MOSI] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 167.0,
+                        "y": 155.5
+                    },
+                    "uuid": "d31cdb9e-b2c0-49c6-a18d-bee52e4754fb"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/GNSS_PPS] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 178.5,
+                        "y": 164.4
+                    },
+                    "uuid": "1fed815c-6fb3-4b4e-83f9-2d0a59c70dd7"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/MIC_THSEL_3V3] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 167.0,
+                        "y": 157.5
+                    },
+                    "uuid": "b99bfde8-7349-4d26-95d5-c59881457fef"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/USB_DP] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 173.0,
+                        "y": 149.0
+                    },
+                    "uuid": "9e7c6a81-1463-45d8-8d60-eea71dfdd0a4"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/HALOW_EN] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 175.0,
+                        "y": 149.0
+                    },
+                    "uuid": "0a42f868-c538-41ac-99f9-bc0a28af0382"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/HALOW_WAKE] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 176.0,
+                        "y": 150.1
+                    },
+                    "uuid": "0b2494c0-0818-4518-82ad-42a9cffde7d9"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [/SWDIO] on B.Cu, length 3.6500 mm",
+                    "pos": {
+                        "x": 172.5,
+                        "y": 153.95
+                    },
+                    "uuid": "fa0f5139-1621-4cd0-bb93-a25a54f98db5"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/SWCLK] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 167.0,
+                        "y": 153.5
+                    },
+                    "uuid": "61b510b9-e7da-4d4b-b509-21c12bca5555"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/FLASH_SCK_M] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 168.1,
+                        "y": 154.5
+                    },
+                    "uuid": "fcf7ad99-ba0c-4dd0-acbe-6f67f465d9d8"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [/LORA_MISO] on B.Cu, length 3.5500 mm",
+                    "pos": {
+                        "x": 178.65,
+                        "y": 158.5
+                    },
+                    "uuid": "949df845-8bfe-45bc-af16-cdcd84640c54"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [/LORA_NSS] on B.Cu, length 2.4500 mm",
+                    "pos": {
+                        "x": 179.75,
+                        "y": 159.5
+                    },
+                    "uuid": "a7d6e30a-f8db-466c-bdf2-70442d85b268"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [/LORA_NRST] on B.Cu, length 2.4500 mm",
+                    "pos": {
+                        "x": 179.75,
+                        "y": 157.5
+                    },
+                    "uuid": "1e23a300-1e54-43b3-ad99-ab343369c487"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [/LORA_BUSY] on B.Cu, length 2.5000 mm",
+                    "pos": {
+                        "x": 170.8,
+                        "y": 154.0
+                    },
+                    "uuid": "fbf5406f-ab68-4c72-b6a1-ead40968eea4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/LORA_MOSI_M] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 182.4,
+                        "y": 158.0
+                    },
+                    "uuid": "24d80123-a029-4668-9a05-a12181584d8a"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        }
+    ]
+}

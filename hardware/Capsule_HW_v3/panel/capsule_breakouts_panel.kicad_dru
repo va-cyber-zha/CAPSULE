@@ -1,0 +1,8 @@
+(version 1)
+# JLCPCB 4-layer, JLC04161H-7628, 1.6 mm, 1 oz outer / 0.5 oz inner, ENIG. Standard capability, no surcharge: 0.127 mm track/space, 0.3 mm drill.
+(rule "JLC min drill (no surcharge)" (constraint hole_size (min 0.3)))
+(rule "JLC via annular ring"   (condition "A.Type == 'Via'") (constraint annular_width (min 0.15)))
+(rule "JLC hole to hole"       (constraint hole_to_hole (min 0.25)))
+(rule "JLC copper to edge"     (constraint edge_clearance (min 0.3)))
+(rule "JLC inner clearance"    (layer inner) (constraint clearance (min 0.127)))
+(rule "Silkscreen text"        (layer "?.Silkscreen") (constraint text_height (min 0.8)) (constraint text_thickness (min 0.15)))

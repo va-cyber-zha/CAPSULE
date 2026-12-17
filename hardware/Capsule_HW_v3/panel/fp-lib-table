@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Capsule")(type "KiCad")(uri "${KIPRJMOD}/../lib/Capsule.pretty")(options "")(descr "Capsule HW v3 shared footprints"))
+)

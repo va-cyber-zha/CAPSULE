@@ -1,0 +1,26 @@
+# Same line endings on every computer, so Git shows only real changes
+* text=auto
+
+*.kicad_sch   text
+*.kicad_pcb   text
+*.kicad_pro   text
+*.kicad_dru   text
+*.kicad_sym   text
+*.kicad_mod   text
+fp-lib-table  text
+sym-lib-table text
+*.sh          text eol=lf
+
+# 3D exchange files are text, but their differences are unreadable
+*.step -text -diff linguist-generated
+*.wrl  -text -diff linguist-generated
+
+*.stl  binary
+*.glb  binary
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.docx binary
+*.pptx binary
+*.xlsx binary
+*.zip  binary

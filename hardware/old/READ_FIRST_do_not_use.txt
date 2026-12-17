@@ -1,0 +1,4 @@
+Old designs, kept for history only. Use 01_Hardware_CURRENT for new work.
+
+DO NOT plug the old HaLow V0.0.3 board into main board v2 or v3.
+Its supply and ground pins are swapped relative to the socket, which shorts the 3.3 V HaLow supply.

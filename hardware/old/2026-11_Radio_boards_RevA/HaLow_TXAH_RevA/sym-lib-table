@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "Capsule_TXAH") (type "KiCad") (uri "${KIPRJMOD}/Capsule_TXAH.kicad_sym") (options "") (descr "TaiXin TX-AH breakout parts"))
+)

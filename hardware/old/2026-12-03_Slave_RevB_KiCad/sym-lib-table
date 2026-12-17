@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Capsule")(type "KiCad")(uri "${KIPRJMOD}/Capsule.kicad_sym")(options "")(descr "Capsule project symbols: STM32U385, E22, FGH100M, A7672E, power"))
+)

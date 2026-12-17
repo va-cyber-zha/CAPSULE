@@ -1,0 +1,70 @@
+# ---------- Local only: never goes to GitHub ----------
+# Old zips, duplicates, KiCad auto-backups
+/_archive/
+# Documents the team does not want to publish
+/_private/
+# Datasheets, published papers, course files: other people's copyright.
+# Only the list with links (references/README.md) is tracked.
+/references/*
+!/references/README.md
+# Empty leftover of the old folder layout
+/Communication/
+
+# ---------- KiCad ----------
+*-backups/
+*.kicad_prl
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*.bak
+*.lck
+~*.lck
+_autosave-*
+fp-info-cache
+.kicad-mcp/
+*_drc_violations.json
+*-drc_on_PC.json
+# Loose Gerbers: the same files are inside fab/*_gerbers_JLCPCB.zip
+**/fab/gerber/
+
+# ---------- Archives ----------
+*.zip
+*.7z
+*.rar
+# ...except the fabrication packages that go to JLCPCB
+!/hardware/Capsule_HW_v3/**/fab/*_gerbers_JLCPCB.zip
+
+# ---------- Firmware (STM32CubeIDE) ----------
+Debug/
+Release/
+.metadata/
+.settings/
+*.o
+*.d
+*.elf
+*.hex
+*.map
+*.su
+*.cyclo
+*.launch
+
+# ---------- Python ----------
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# ---------- Secrets ----------
+.env
+*.pem
+*.key
+secrets.*
+
+# ---------- Windows, macOS, Office, editors ----------
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
+*.tmp
+.vscode/
+.idea/

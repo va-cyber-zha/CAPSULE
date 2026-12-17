@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "Capsule_TXAH") (type "KiCad") (uri "${KIPRJMOD}/Capsule_TXAH.pretty") (options "") (descr "TaiXin TX-AH footprints"))
+)

@@ -1,0 +1,162 @@
+import json
+S=[];N={}
+R0402="Resistor_SMD:R_0402_1005Metric";C0402="Capacitor_SMD:C_0402_1005Metric";C0603="Capacitor_SMD:C_0603_1608Metric";C0805="Capacitor_SMD:C_0805_2012Metric"
+def sym(ref,lib,name,val,fp="",lcsc=""):
+    d={"library":lib,"symbol_name":name,"reference":ref,"value":val}
+    if fp:d["footprint"]=fp
+    if lcsc:d["properties"]={"LCSC":lcsc}
+    S.append(d)
+def con(net,*pins):
+    N.setdefault(net,[]).extend(pins)
+def R(ref,val,a,b,fp=R0402):
+    sym(ref,"Device","R",val,fp); con(a,ref+".1"); con(b,ref+".2")
+def C(ref,val,a,b="GND",fp=C0402):
+    sym(ref,"Device","C",val,fp); con(a,ref+".1"); con(b,ref+".2")
+# ---- power input
+sym("J1","Connector_Generic","Conn_01x02","BATT 12V","Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical")
+con("VBAT_IN","J1.1");con("GND","J1.2")
+sym("F1","Device","Polyfuse","2A","Fuse:Fuse_1206_3216Metric");con("VBAT_IN","F1.1");con("VBAT_F","F1.2")
+sym("D1","Device","D_Schottky","SS34","Diode_SMD:D_SMA");con("+12V","D1.1");con("VBAT_F","D1.2")
+sym("D2","Device","D_TVS","SMBJ15CA","Diode_SMD:D_SMB");con("+12V","D2.1");con("GND","D2.2")
+C("C3","10u","+12V",fp=C0805);C("C4","10u","+12V",fp=C0805);C("C5","100n","+12V")
+# 5V buck
+sym("U6","Regulator_Switching","TPS563201","TPS563201DDCR","Package_TO_SOT_SMD:SOT-23-6","C116592")
+con("GND","U6.1");con("SW_5V","U6.2");con("+12V","U6.3");con("FB_5V","U6.4");con("EN_5V","U6.5");con("BST_5V","U6.6")
+R("R1","100k","+12V","EN_5V");C("C2","100n","BST_5V","SW_5V")
+sym("L1","Device","L","4.7u","Inductor_SMD:L_Changjiang_FXL0630");con("SW_5V","L1.1");con("+5V","L1.2")
+R("R2","56k","+5V","FB_5V");R("R3","10k","FB_5V","GND")
+C("C6","22u","+5V",fp=C0805);C("C7","22u","+5V",fp=C0805)
+# 3.8V LTE buck
+sym("U7","Regulator_Switching","TPS563201","TPS563201DDCR","Package_TO_SOT_SMD:SOT-23-6","C116592")
+con("GND","U7.1");con("SW_LTE","U7.2");con("+12V","U7.3");con("FB_LTE","U7.4");con("EN_LTE","U7.5");con("BST_LTE","U7.6")
+R("R4","100k","+12V","EN_LTE");C("C8","100n","BST_LTE","SW_LTE");C("C9","10u","+12V",fp=C0805)
+sym("L2","Device","L","3.3u","Inductor_SMD:L_Changjiang_FXL0630");con("SW_LTE","L2.1");con("VBAT_LTE","L2.2")
+R("R5","39k","VBAT_LTE","FB_LTE");R("R6","10k","FB_LTE","GND")
+C("C10","22u","VBAT_LTE",fp=C0805);C("C11","22u","VBAT_LTE",fp=C0805)
+sym("C1","Device","C_Polarized","330u","Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D");con("VBAT_LTE","C1.1");con("GND","C1.2")
+C("C12","100n","VBAT_LTE");C("C13","33p","VBAT_LTE");C("C14","10p","VBAT_LTE")
+# 3.3V buck
+sym("U8","Regulator_Switching","TLV62569DBV","TLV62569DBVR","Package_TO_SOT_SMD:SOT-23-5","C141836")
+con("+5V","U8.1");con("GND","U8.2");con("SW_3V3","U8.3");con("+5V","U8.4");con("FB_3V3","U8.5")
+C("C15","10u","+5V",fp=C0805)
+sym("L3","Device","L","2.2u","Inductor_SMD:L_0806_2016Metric");con("SW_3V3","L3.1");con("+3V3","L3.2")
+R("R7","100k","+3V3","FB_3V3");R("R8","22.1k","FB_3V3","GND");C("C16","22u","+3V3",fp=C0805)
+# 1.8V LDO
+sym("U9","Regulator_Linear","TPS7A0518PDBV","TPS7A0518PDBVR","Package_TO_SOT_SMD:SOT-23-5","C2862322")
+con("+3V3","U9.1");con("GND","U9.2");con("+3V3","U9.3");con("+1V8","U9.5")
+C("C17","1u","+3V3");C("C18","1u","+1V8")
+# USB
+sym("J2","Connector","USB_C_Receptacle_USB2.0_16P","USB-C","Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal")
+for p in["A1","A12","B1","B12","SH"]:con("GND","J2."+p)
+for p in["A4","A9","B4","B9"]:con("VBUS","J2."+p)
+con("CC1","J2.A5");con("CC2","J2.B5");con("USB_DP","J2.A6","J2.B6");con("USB_DM","J2.A7","J2.B7")
+R("R9","5.1k","CC1","GND");R("R10","5.1k","CC2","GND")
+sym("D3","Device","D_Schottky","SS34","Diode_SMD:D_SMA");con("+5V","D3.1");con("VBUS","D3.2")
+sym("U10","Power_Protection","USBLC6-2SC6","USBLC6-2SC6","Package_TO_SOT_SMD:SOT-23-6")
+con("USB_DP","U10.1","U10.6");con("USB_DM","U10.3","U10.4");con("VBUS","U10.5");con("GND","U10.2")
+# VBAT sense
+R("R11","1M","+12V","VBAT_SENSE");R("R12","220k","VBAT_SENSE","GND");C("C19","100n","VBAT_SENSE")
+# ---- MCU
+sym("U1","Capsule_Slave","STM32U385RGT6Q","STM32U385RGT6Q","Package_QFP:LQFP-64_10x10mm_P0.5mm","C45338544")
+for p in[1,19,33,64,29,48]:con("+3V3",f"U1.{p}")
+for p in[18,32,47,63,30,12]:con("GND",f"U1.{p}")
+con("VDDA","U1.13")
+for r in["C20","C21","C22","C23"]:C(r,"100n","+3V3")
+C("C24","4.7u","+3V3",fp=C0603);C("C25","4.7u","+3V3",fp=C0603)
+sym("FB1","Device","FerriteBead","600R@100MHz","Inductor_SMD:L_0603_1608Metric");con("+3V3","FB1.1");con("VDDA","FB1.2")
+C("C26","1u","VDDA");C("C27","100n","VDDA")
+sym("L4","Device","L","2.2u","Inductor_SMD:L_0806_2016Metric");con("VLXSMPS","L4.1","U1.28");con("VDD11","L4.2","U1.31","U1.62")
+C("C28","2.2u","VDD11");C("C29","2.2u","VDD11")
+con("NRST","U1.7");C("C30","100n","NRST")
+sym("SW1","Switch","SW_Push","RESET","Button_Switch_SMD:SW_SPST_TL3342");con("NRST","SW1.1");con("GND","SW1.2")
+con("BOOT0","U1.60");R("R13","10k","BOOT0","GND")
+sym("Y1","Device","Crystal","32.768kHz","Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm");con("LSE_IN","Y1.1","U1.3");con("LSE_OUT","Y1.2","U1.4")
+C("C31","10p","LSE_IN");C("C32","10p","LSE_OUT")
+con("LED_DRV","U1.17");R("R14","1k","LED_DRV","LED_A")
+sym("D4","Device","LED","GREEN","LED_SMD:LED_0603_1608Metric");con("GND","D4.1");con("LED_A","D4.2")
+sym("J3","Connector_Generic","Conn_01x06","SWD","Connector_PinHeader_1.27mm:PinHeader_1x06_P1.27mm_Vertical")
+con("+3V3","J3.1");con("SWCLK","J3.2","U1.49");con("GND","J3.3");con("SWDIO","J3.4","U1.46");con("NRST","J3.5");con("GND","J3.6")
+con("USB_DP","U1.45");con("USB_DM","U1.44")
+con("VBAT_SENSE","U1.16")
+# I2C + SHT40
+con("I2C_SCL","U1.58");con("I2C_SDA","U1.59")
+R("R15","4.7k","+3V3","I2C_SCL");R("R16","4.7k","+3V3","I2C_SDA")
+sym("U11","Sensor_Humidity","SHT4x","SHT40-AD1B","Sensor_Humidity:Sensirion_DFN-4-1EP_1.5x1.5mm_P0.8mm_EP0.7x1.6mm","C2909890")
+con("I2C_SDA","U11.1");con("I2C_SCL","U11.2");con("+3V3","U11.3");con("GND","U11.4");C("C33","100n","+3V3")
+# Flash
+sym("U12","Memory_Flash","W25Q128JVS","W25Q128JVSIQ","Package_SO:SOIC-8_5.23x5.23mm_P1.27mm","C97521")
+con("FLASH_CS","U12.1","U1.54");con("FLASH_MISO","U12.2","U1.52");con("+3V3","U12.3","U12.7","U12.8");con("GND","U12.4")
+con("FLASH_MOSI","U12.5","U1.53");con("FLASH_SCK","U12.6","U1.51")
+R("R17","10k","+3V3","FLASH_CS");C("C34","100n","+3V3")
+# Mic translators
+sym("U13","Logic_LevelTranslator","SN74LVC2T45DCUR","SN74LVC2T45DCUR","Package_SO:VSSOP-8_2.3x2mm_P0.5mm","C15741")
+con("+3V3","U13.1","U13.5");con("MIC_CLK_3V3","U13.2","U1.55");con("MIC_THSEL_3V3","U13.3","U1.57");con("GND","U13.4")
+con("MIC_THSEL","U13.6");con("MIC_CLK","U13.7");con("+1V8","U13.8")
+C("C35","100n","+3V3");C("C36","100n","+1V8")
+sym("U14","Logic_LevelTranslator","SN74LVC2T45DCUR","SN74LVC2T45DCUR","Package_SO:VSSOP-8_2.3x2mm_P0.5mm","C15741")
+con("+1V8","U14.1","U14.5");con("MIC_DATA","U14.2");con("MIC_WAKE","U14.3");con("GND","U14.4")
+con("MIC_WAKE_3V3","U14.6","U1.26");con("MIC_DATA_3V3","U14.7","U1.56");con("+3V3","U14.8")
+C("C37","100n","+1V8");C("C38","100n","+3V3")
+sym("J4","Connector_Generic","Conn_01x06","MIC (1.8V)","Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
+con("+1V8","J4.1");con("GND","J4.2");con("MIC_CLK","J4.3");con("MIC_THSEL","J4.4");con("MIC_DATA","J4.5");con("MIC_WAKE","J4.6")
+# LoRa
+sym("U5","Capsule_E22","E22-900M22S","E22-900M22S","","C411293")
+for p in[1,2,3,4,5,10,11,12,20,22]:con("GND",f"U5.{p}")
+con("+3V3","U5.9");C("C39","10u","+3V3",fp=C0805);C("C40","100n","+3V3")
+con("LORA_NSS","U5.19","U1.20");R("R18","10k","+3V3","LORA_NSS")
+con("LORA_SCK","U5.18","U1.21");con("LORA_MISO","U5.16","U1.22");con("LORA_MOSI","U5.17","U1.23")
+con("LORA_NRST","U5.15","U1.24");con("LORA_BUSY","U5.14","U1.50");con("LORA_DIO1","U5.13","U1.61")
+con("LORA_RXEN","U5.6","U1.14");con("LORA_TXEN","U5.7","U5.8")
+def ufl(ref,net):
+    sym(ref,"Connector","Conn_Coaxial","U.FL","Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical","C88374");con(net,ref+".1");con("GND",ref+".2")
+con("LORA_ANT","U5.21");ufl("J5","LORA_ANT")
+# HaLow
+sym("U15","Power_Management","TPS22917DBV","TPS22917DBVR","Package_TO_SOT_SMD:SOT-23-6","C2681320")
+con("+3V3","U15.1");con("GND","U15.2");con("HALOW_EN","U15.3","U1.41");con("+3V3_HALOW","U15.6")
+R("R19","100k","HALOW_EN","GND");C("C41","1u","+3V3");C("C42","10u","+3V3_HALOW",fp=C0805);C("C43","100n","+3V3_HALOW");C("C44","100n","+3V3_HALOW")
+sym("U2","Capsule_FGH100M","FGH100MABMD","FGH100MABMD","","C23509203")
+for p in[1,2,3,5,7,18,21,31,38,39]:con("GND",f"U2.{p}")
+con("+3V3_HALOW","U2.4","U2.17","U2.22")
+con("HALOW_SCK","U2.24","U1.34");con("HALOW_MISO","U2.25","U1.35");con("HALOW_MOSI","U2.23","U1.36")
+con("HALOW_CS","U2.20","U1.27");con("HALOW_INT","U2.26","U1.37");con("HALOW_D2","U2.19")
+for r,n in[("R20","HALOW_MISO"),("R21","HALOW_MOSI"),("R22","HALOW_CS"),("R23","HALOW_INT"),("R24","HALOW_D2")]:R(r,"10k","+3V3_HALOW",n)
+con("HALOW_RESET","U2.8","U1.38");con("HALOW_WAKE","U2.6","U1.39");con("HALOW_GPIO0","U2.10","U1.40")
+con("HALOW_ANT","U2.40");ufl("J6","HALOW_ANT")
+# GNSS
+sym("U16","Power_Management","TPS22917DBV","TPS22917DBVR","Package_TO_SOT_SMD:SOT-23-6","C2681320")
+con("+3V3","U16.1");con("GND","U16.2");con("GNSS_EN","U16.3","U1.11");con("+3V3_GNSS","U16.6")
+R("R25","100k","GNSS_EN","GND");C("C45","1u","+3V3");C("C46","10u","+3V3_GNSS",fp=C0805);C("C47","100n","+3V3_GNSS")
+sym("U4","RF_GPS","MAX-M10S","MAX-M10S-00B","RF_GPS:ublox_MAX","C4153167")
+con("GND","U4.1","U4.10","U4.12");con("GNSS_TX","U4.2","U1.8");con("GNSS_RX","U4.3","U1.9");con("GNSS_PPS","U4.4","U1.15")
+con("GNSS_EXTINT","U4.5","U1.10");con("+3V3","U4.6");C("C48","100n","+3V3");con("+3V3_GNSS","U4.7","U4.8")
+con("GNSS_RESET","U4.9","U1.5");con("GNSS_ANT","U4.11");ufl("J7","GNSS_ANT")
+# LTE
+sym("U3","Capsule_A7672E","A7672E","A7672E","","C3040901")
+con("VBAT_LTE","U3.55","U3.56","U3.57")
+for p in[2,17,18,29,39,45,46,54,58,59,61,62,63,64,65]+list(range(69,90))+[91,92,94]:con("GND",f"U3.{p}")
+con("VDD_1V8_LTE","U3.15");C("C49","100n","VDD_1V8_LTE");C("C50","100n","VDD_1V8_LTE")
+sym("U17","Logic_LevelTranslator","TXB0104PW","TXB0104PWR","Package_SO:TSSOP-14_4.4x5mm_P0.65mm","C60708")
+con("VDD_1V8_LTE","U17.1","U17.8");con("+3V3","U17.14");con("GND","U17.7");C("C51","100n","+3V3")
+con("LTE_TXD_1V8","U17.2","U3.9");con("LTE_RXD_1V8","U17.3","U3.10");con("LTE_DTR_1V8","U17.4","U3.3");con("LTE_RI_1V8","U17.5","U3.4")
+con("LTE_TXD","U17.13","U1.43");con("LTE_RXD","U17.12","U1.42");con("LTE_DTR","U17.11","U1.6");con("LTE_RI","U17.10","U1.2")
+con("LTE_PWR_CTRL","U1.25");R("R26","4.7k","LTE_PWR_CTRL","LTE_PWR_B");R("R27","10k","LTE_PWR_B","GND")
+sym("Q1","Transistor_BJT","MMBT3904","MMBT3904","Package_TO_SOT_SMD:SOT-23")
+con("LTE_PWR_B","Q1.1");con("GND","Q1.2");con("LTE_PWRKEY","Q1.3","U3.1")
+con("LTE_ANT","U3.60");ufl("J8","LTE_ANT")
+# SIM
+con("SIM_VDD","U3.30");con("SIM_DATA_M","U3.31");con("SIM_CLK_M","U3.32");con("SIM_RST_M","U3.33")
+R("R28","22R","SIM_DATA_M","SIM_DATA");R("R29","22R","SIM_CLK_M","SIM_CLK");R("R30","22R","SIM_RST_M","SIM_RST")
+sym("J9","Connector","JAE_SIM_Card_SF72S006","SIM","Connector_Card:JAE_SF72S006VC")
+con("SIM_VDD","J9.C1");con("SIM_RST","J9.C2");con("SIM_CLK","J9.C3");con("GND","J9.C5","J9.SH");con("SIM_DATA","J9.C7")
+C("C52","100n","SIM_VDD");C("C53","33p","SIM_VDD")
+sym("U18","Power_Protection","SRV05-4","SRV05-4","Package_TO_SOT_SMD:SOT-23-6")
+con("SIM_DATA","U18.1");con("GND","U18.2");con("SIM_CLK","U18.3");con("SIM_RST","U18.4");con("SIM_VDD","U18.5")
+# PWR flags
+for i,n in enumerate(["GND","+12V","+5V","+3V3","VBAT_LTE","VDDA","VBUS"],1):
+    r=f"#FLG{i:02d}";S.append({"library":"power","symbol_name":"PWR_FLAG","reference":r,"value":"PWR_FLAG"});con(n,r+".1")
+refs=[s["reference"] for s in S];assert len(refs)==len(set(refs))
+allp=[p for v in N.values() for p in v];
+import collections;d=[p for p,c in collections.Counter(allp).items() if c>1];print("dup",d)
+nets=[{"name":k,"pins":v} for k,v in N.items()]
+json.dump(S,open("/home/claude/kb/symbols.json","w"),separators=(",",":"));json.dump(nets,open("/home/claude/kb/nets.json","w"),separators=(",",":"))
+print(len(S),len(nets),len(json.dumps(S)),len(json.dumps(nets)))

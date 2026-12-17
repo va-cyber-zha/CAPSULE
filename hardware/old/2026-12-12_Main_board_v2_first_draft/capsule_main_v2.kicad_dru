@@ -1,0 +1,15 @@
+(version 1)
+# JLCPCB 4-layer, JLC04161H-7628, 1.6 mm, 1 oz outer / 0.5 oz inner, ENIG.
+# Limits chosen inside JLC standard capability (no surcharge): 0.127 mm track/space, 0.3 mm drill.
+(rule "JLC min drill (no surcharge)" (constraint hole_size (min 0.3)))
+(rule "JLC via annular ring"   (condition "A.Type == 'Via'") (constraint annular_width (min 0.15)))
+(rule "JLC hole to hole"       (constraint hole_to_hole (min 0.25)))
+(rule "JLC copper to edge"     (constraint edge_clearance (min 0.3)))
+(rule "JLC inner clearance"    (layer inner) (constraint clearance (min 0.127)))
+(rule "JLC NPTH min"           (condition "A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical'") (constraint hole_size (min 0.5)))
+(rule "Silkscreen text"        (layer "?.Silkscreen") (constraint text_height (min 0.8)) (constraint text_thickness (min 0.15)))
+(rule "LTE 3.8 V supply, 2 A GSM bursts" (condition "A.NetClass == 'LTE_PWR'") (constraint track_width (min 0.8) (opt 1.0)))
+(rule "12 V / 5 V / switch nodes" (condition "A.NetClass == 'Power'") (constraint track_width (min 0.4) (opt 0.5)))
+(rule "3.3 V rails"            (condition "A.NetClass == 'Power_3V3'") (constraint track_width (min 0.3) (opt 0.4)))
+(rule "USB FS pair"            (condition "A.NetClass == 'USB_90R'") (constraint track_width (min 0.18) (opt 0.2)) (constraint diff_pair_gap (min 0.13) (opt 0.15)) (constraint skew (max 1.0)))
+(rule "Plane thermal spokes"   (condition "A.Type == 'Zone' && B.Type == 'Pad'") (constraint thermal_relief_gap (min 0.25)) (constraint thermal_spoke_width (min 0.3)))

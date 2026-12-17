@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "Capsule_RF") (type "KiCad") (uri "${KIPRJMOD}/../lib/Capsule_RF.pretty") (options "") (descr "Capsule comms footprints"))
+)

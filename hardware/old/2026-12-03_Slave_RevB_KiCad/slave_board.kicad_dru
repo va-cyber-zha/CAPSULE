@@ -1,0 +1,14 @@
+(version 1)
+# JLCPCB 4-layer (JLC04161H-7628, 1.6 mm, 1 oz outer / 0.5 oz inner) capability-based rules
+(rule "JLC min drill"            (constraint hole_size (min 0.2)))
+(rule "JLC via annular ring"     (condition "A.Type == 'Via'") (constraint annular_width (min 0.1)))
+(rule "JLC hole to hole"         (constraint hole_to_hole (min 0.25)))
+(rule "JLC copper to edge"       (constraint edge_clearance (min 0.3)))
+(rule "JLC inner layer clearance" (layer inner) (constraint clearance (min 0.1)))
+(rule "JLC NPTH min"             (condition "A.Type == 'Pad' && A.Pad_Type == 'NPTH, mechanical'") (constraint hole_size (min 0.5)))
+(rule "Silkscreen text"          (layer "?.Silkscreen") (constraint text_height (min 0.8)) (constraint text_thickness (min 0.1)))
+(rule "RF 50 ohm CPWG on L1 (0.35 mm over 0.21 mm 7628 to In1 GND)"
+   (condition "A.NetClass == 'RF_50R'") (constraint track_width (min 0.33) (opt 0.35) (max 0.37)) (constraint clearance (min 0.25)))
+(rule "LTE supply"               (condition "A.NetClass == 'LTE_PWR'") (constraint track_width (min 0.8) (opt 1.0)))
+(rule "Power"                    (condition "A.NetClass == 'Power'") (constraint track_width (min 0.4) (opt 0.5)))
+(rule "Plane to pad thermal"     (condition "A.Type == 'Zone' && B.Type == 'Pad'") (constraint thermal_relief_gap (min 0.25)))

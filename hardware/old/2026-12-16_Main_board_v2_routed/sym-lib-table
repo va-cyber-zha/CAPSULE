@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Capsule_Global")(type "KiCad")(uri "${KIPRJMOD}/Capsule_Global_Library/Capsule_Global.kicad_sym")(options "")(descr "Capsule global library: STM32U385RGT6Q, 2-row connectors, rail power symbols"))
+)
