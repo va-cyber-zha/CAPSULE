@@ -68,3 +68,5 @@ desktop.ini
 *.tmp
 .vscode/
 .idea/
+/Claude outputs/
+/docs/datasheets/

@@ -1,0 +1,27 @@
+** Drc report for capsule_halow_v2.kicad_pcb **
+** Created on 2026-12-21T01:20:16 **
+** Report includes: Errors, Warnings **
+
+** Found 0 DRC violations **
+
+** Found 0 unconnected pads **
+
+** Found 4 Footprint errors **
+[net_conflict]: No corresponding pin found in schematic
+    Local override; warning
+    @(115.0100 mm, 122.8100 mm): PTH pad 11 [unconnected-(J1-Pin_11-Pad11)] of J1
+[net_conflict]: No corresponding pin found in schematic
+    Local override; warning
+    @(136.2500 mm, 117.0700 mm): Pad 9 [unconnected-(U2-RESERVED-Pad9)] of U2 on F.Cu
+[net_conflict]: No corresponding pin found in schematic
+    Local override; warning
+    @(125.2500 mm, 121.4700 mm): Pad 27 [unconnected-(U2-RESERVED-Pad27)] of U2 on F.Cu
+[net_conflict]: No corresponding pin found in schematic
+    Local override; warning
+    @(131.8500 mm, 125.8700 mm): Pad 37 [unconnected-(U2-RESERVED-Pad37)] of U2 on F.Cu
+
+** Ignored checks **
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+
+** End of Report **
