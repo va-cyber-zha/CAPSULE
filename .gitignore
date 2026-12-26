@@ -31,7 +31,7 @@ fp-info-cache
 *.7z
 *.rar
 # ...except the fabrication packages that go to JLCPCB
-!/hardware/Capsule_HW_v3/**/fab/*_gerbers_JLCPCB.zip
+!/hardware/ready_to_order_V1/**/fab/gerber.zip
 
 # ---------- Firmware (STM32CubeIDE) ----------
 Debug/
