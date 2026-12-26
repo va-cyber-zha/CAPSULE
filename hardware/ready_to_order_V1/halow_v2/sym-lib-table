@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Capsule")(type "KiCad")(uri "${KIPRJMOD}/../lib/Capsule.kicad_sym")(options "")(descr "Capsule HW v3 shared symbols"))
+)
