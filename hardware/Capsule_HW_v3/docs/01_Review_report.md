@@ -101,10 +101,12 @@ Status words: **done**, **changed differently**, **not done**, **open**.
 |---|---|---|
 | L-1 | done | 10 µF + 100 nF at pin 3, 47 µF footprint (not fitted) |
 | L-2 | done | Correct specification used; see section 3 |
-| L-3 | done, closed with a manufacturer document | Spec V1.1 p.12 shows DIO2 driving the RF switch through 0 Ω, TXEN is that same node. R3/R4 (0 Ω to header pins 15/16) are **not fitted**; never drive TXEN from the MCU. Test pads on TXEN, RXEN |
+| L-3 | done, closed with a manufacturer document | Spec V1.1 p.12 shows DIO2 driving the RF switch through 0 Ω, TXEN is that same node; RXEN goes to an unfitted resistor. **21 Dec: R3, R4, TP1, TP2 removed**, TXEN/RXEN and header 15/16 are no-connect. Ai-Thinker driver V0.0.4 also leaves TXEN/RXEN floating |
 | L-4 | done | 100 k pull-up on NSS, 33 Ω on MISO, DIO2/DIO3 on test pads |
 | L-5 | done, check on the part | ANT pad has no track and a copper keep-out. Confirm that your modules have the IPEX socket fitted |
-| L-6 | done | Firmware note on the schematic |
+| L-6 | done | Firmware note on the schematic (updated 21 Dec: DC-DC mode, as in the Ai-Thinker driver) |
+| L-7 | done 21 Dec | Board re-laid out (v2.1): module turned 180° so SPI faces the header, L2+L3 solid GND, at most one via per signal, KiCad DRC 0/0 with schematic parity, ERC 0/0. See `lora_v2/REVISION_2026-12-21.md` |
+| L-8 | open | Panel `panel/` still holds the 17 Dec LoRa copy (and an older HaLow copy). Rebuild the panel before ordering it |
 
 ### HaLow breakout
 | ID | Status | Note |

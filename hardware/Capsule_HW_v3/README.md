@@ -22,3 +22,5 @@ Each `fab/` holds `*_gerbers_JLCPCB.zip` (Gerbers + drill), `*_BOM.csv`, `*_plac
 **The new breakouts fit main v3 only. The old rev A / V0.0.3 breakouts are OBSOLETE — do not plug them into main v2 or v3** (the old HaLow board shorts the supply).
 
 Order settings when the open items are closed: 4 layers, 1.6 mm, JLC04161H-7628, ENIG, 1 oz outer copper, tented vias.
+
+**21 Dec 2026 — LoRa v2.1:** the LoRa board was re-laid out (same pin-out, outline and holes; main v3 unchanged). Read `lora_v2/REVISION_2026-12-21.md`. Its old fab files are in `lora_v2/archive_pre_rev/`. The `panel/` still holds old LoRa and HaLow copies: rebuild it before ordering.

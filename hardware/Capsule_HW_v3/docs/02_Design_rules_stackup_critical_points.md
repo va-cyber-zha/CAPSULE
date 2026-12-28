@@ -11,7 +11,7 @@ All four boards and the panel share one stack-up and one set of fabrication limi
 |---|---|---|---|
 | L1 `F.Cu` | 35 µm | parts, converters, RF lines, short signals | 7628 prepreg **0.2104 mm**, εr ≈ 4.4 |
 | L2 `In1.Cu` | 15 µm | **solid GND plane, no tracks** | core 1.065 mm |
-| L3 `In2.Cu` | 15 µm | supply plane: +3V3 (main), +3V3_LORA, +3V3_HALOW, VBAT_LTE with GND (LTE) | 7628 prepreg 0.2104 mm |
+| L3 `In2.Cu` | 15 µm | supply plane: +3V3 (main), +3V3_HALOW, VBAT_LTE with GND (LTE). **LoRa v2.1 (21 Dec): solid GND** | 7628 prepreg 0.2104 mm |
 | L4 `B.Cu` | 35 µm | slow signals, ground pour | — |
 
 Why this stack-up: it is JLC's standard, no-surcharge 4-layer build, and the thin 0.21 mm prepreg puts the ground plane close under L1. That gives a 50 Ω microstrip at a practical 0.35 mm width and keeps every signal's return current directly underneath it.
@@ -78,13 +78,17 @@ Switch-node width 0.9 mm instead of 1.5 mm; C12 3.0 mm from the GND pin of U4; U
 
 ---
 
-## 3. LoRa breakout v2 (36 x 30 mm, Ra-01SH)
+## 3. LoRa breakout v2.1 (36 x 30 mm, Ra-01SH) — re-laid out 21 Dec 2026
 
-- **Circuit:** module, 10 µF + 100 nF at pin 3, 47 µF footprint, 100 k on NSS, 33 Ω on MISO, header. Nothing else.
-- **Antenna (50 Ω):** the antenna connects to the **IPEX socket on the module**. There is no RF track on this board, so there is nothing to mismatch. Pad 1 (ANT) is left without copper and has a keep-out so that no pour or track can load it.
-- **Antenna switch:** the module's own schematic shows DIO2 driving the switch. R3/R4 stay unfitted; the MCU must never drive TXEN.
-- **Rules:** 0.2 mm signals, 0.4–0.5 mm supply, 44 vias, ground on L2 under the whole module.
-- **Critical:** keep copper away from pad 1; never transmit without an antenna; firmware: `SetDio2AsRfSwitchCtrl` on, no TCXO, LDO mode.
+Full write-up: `lora_v2/REVISION_2026-12-21.md`. The header pin-out, the outline and the two M2 holes did not change, so main v3 needs no change.
+
+- **Circuit:** module, 100 nF (C2) straight across pin 3 (3.3 V) and pin 2 (GND), 10 µF (C1) and the 47 µF footprint (C3, not fitted) at the header, 100 k pull-up on NSS (R1), 33 Ω on MISO at the module (R2), header. Test pads on DIO2 (high while transmitting) and DIO3.
+- **Removed:** R3, R4 (0 Ω to header pins 15/16) and the TXEN/RXEN test pads. In the module, TXEN is the same node as DIO2 and RXEN goes to an unfitted resistor (Ai-Thinker spec V1.1 page 12). Driving TXEN could only fight DIO2. Pins 5, 11 of the module and 15, 16 of the header are no-connect.
+- **Module turned 180°:** the SPI pins (SCK, MISO, MOSI, NSS, BUSY) now face the header. Pin 1 (ANT, the silk triangle) is at the top-right corner.
+- **Layers:** L2 and L3 are both solid GND (the HaLow method). The 3.3 V feed is a 0.5 mm track on L4 plus short 0.3–0.4 mm tracks on L1.
+- **Antenna (50 Ω):** the antenna connects to the **IPEX socket on the module**. Pad 1 (ANT) has no copper and a keep-out on all four layers.
+- **Rules:** 0.2 mm signals with 0.2 mm clearance, 0.4–0.5 mm supply, 0.6/0.3 mm vias, at most one layer change per signal, a GND via within about 1 mm of every SPI layer change, 56 stitching vias, no tracks or vias under the module.
+- **Critical:** keep copper away from pad 1; never transmit without an antenna; firmware: `SetDio2AsRfSwitchCtrl` on, no TCXO, DC-DC regulator mode (the 15 µH inductor is inside the module; LDO also works).
 
 ## 4. HaLow breakout v2 (44 x 38 mm, FGH100MABMD)
 
