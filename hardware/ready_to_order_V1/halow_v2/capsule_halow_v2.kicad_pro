@@ -726,7 +726,7 @@
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "",
+      "plot": "fab/gerber/",
       "specctra_dsn": "",
       "step": "",
       "vrml": ""
