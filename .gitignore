@@ -70,3 +70,4 @@ desktop.ini
 .idea/
 /Claude outputs/
 /docs/datasheets/
+**/archive_pre_rev/
