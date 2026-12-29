@@ -1,0 +1,75 @@
+(version 1)
+# Capsule LTE v2.1 (A7672E) - board rules, 28 Dec 2026
+# Board: JLCPCB 4 layers, JLC04161H-7628, 1.6 mm, 1 oz outer / 0.5 oz inner, ENIG, tented vias.
+# Fab numbers: JLC standard multilayer capabilities page (read 27 Dec 2026), kept a little above JLC's minimum.
+# Design numbers: SIMCom A7672X Hardware Design V1.04 and the 28 Dec 2026 impedance estimates (see review).
+
+# ---------- 1. JLC fabrication limits (standard price) ----------
+# Why: smaller holes than 0.3 mm cost extra at JLC; 0.15 mm is JLC's absolute minimum ring for multilayer.
+(rule "JLC: min drill 0.3 mm (no small-hole surcharge)"
+	(constraint hole_size (min 0.3mm)))
+(rule "JLC: annular ring >= 0.15 mm"
+	(constraint annular_width (min 0.15mm)))
+(rule "JLC: hole to hole >= 0.25 mm"
+	(constraint hole_to_hole (min 0.25mm)))
+# Why: JLC asks 0.2 mm via-to-track; measured from the hole edge this keeps margin.
+(rule "JLC: hole edge to other copper >= 0.25 mm"
+	(constraint hole_clearance (min 0.25mm)))
+(rule "JLC: copper to board edge >= 0.3 mm"
+	(constraint edge_clearance (min 0.3mm)))
+# Why: JLC lists 1.0 mm text height and 0.15 mm line width as the smallest legible silkscreen.
+(rule "JLC: silkscreen text >= 1.0 mm high, 0.15 mm stroke"
+	(layer "?.Silkscreen")
+	(constraint text_height (min 1.0mm))
+	(constraint text_thickness (min 0.15mm)))
+
+# ---------- 2. L2 and L3 are solid GND planes ----------
+# Why: every signal on L1 returns in L2 and every signal on L4 returns in L3, 0.21 mm away.
+# A track or a power pour on an inner layer cuts that return path. Vias may pass through.
+(rule "L2/L3: GND only (no tracks or pours of other nets)"
+	(layer inner)
+	(condition "A.NetName != 'GND' && A.NetName != ''")
+	(constraint disallow track zone))
+
+# ---------- 3. RF path: U2 pin 60 -> R14 0R -> J4 U.FL ----------
+# Why: 0.35 mm on L1 over L2 GND = about 50-52 ohm on JLC04161H-7628 (closed-form estimate).
+(rule "RF: 0.35 mm track (about 50 ohm)"
+	(condition "A.NetClass == 'RF'")
+	(constraint track_width (min 0.33mm) (opt 0.35mm) (max 0.37mm)))
+# Why: a via is a small inductor and a stub at 0.7-2.7 GHz; the RF line stays on L1.
+(rule "RF: no vias"
+	(condition "A.NetClass == 'RF'")
+	(constraint disallow via))
+(rule "RF: no RF tracks on B.Cu"
+	(layer "B.Cu")
+	(condition "A.NetClass == 'RF'")
+	(constraint disallow track))
+# Why: SIMCom HD V1.04 sec. 4.7 - keep the trace from the ANT pad to the connector within 20 mm.
+(rule "RF: each RF net <= 20 mm"
+	(condition "A.NetClass == 'RF'")
+	(constraint length (max 20mm)))
+
+# ---------- 4. VBAT_LTE supply (2 A bursts) ----------
+# Why: 2 A peak; SIMCom asks for >= 3 mm routing width. Use pours; any track neck stays >= 1.0 mm.
+(rule "VBAT_LTE: track necks >= 1.0 mm"
+	(condition "A.NetName == 'VBAT_LTE'")
+	(constraint track_width (min 1.0mm)))
+
+# ---------- 5. USB 2.0 debug pair (DP/DM to J3) ----------
+# Why: SIMCom asks for 90 ohm +/-10 % differential; 0.27 mm tracks with a 0.15 mm gap is the estimate on 7628.
+(rule "USB: 0.27 mm tracks (90 ohm pair with 0.15 mm gap)"
+	(condition "A.NetClass == 'USB_90R'")
+	(constraint track_width (min 0.25mm) (opt 0.27mm) (max 0.29mm)))
+# Why: keep other tracks about 2x the gap away so they do not couple into the pair.
+(rule "USB: other tracks >= 0.3 mm from the pair"
+	(condition "A.NetClass == 'USB_90R' && A.Type == 'Track' && B.Type == 'Track' && B.NetClass != 'USB_90R'")
+	(constraint clearance (min 0.3mm)))
+
+# ---------- 6. Under the A7672E body (rule area A7672E_UNDER, top layer) ----------
+# Why: the module's bottom has bare pads and test points. On L1 only GND may sit under it,
+# and only as tented vias or pour; signals leave the edge pads outwards. The two SIMCom forbidden areas
+# are separate keep-outs (no copper at all).
+(rule "A7672E: only GND tracks/vias under the module (L1)"
+	(layer "F.Cu")
+	(condition "A.intersectsArea('A7672E_UNDER') && A.NetName != 'GND'")
+	(constraint disallow track via))

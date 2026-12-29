@@ -1,0 +1,41 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-17T05:48:19",
+    "ignored_checks": [
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.9",
+    "schematic_parity": [
+        {
+            "description": "Connector_Card:nanoSIM_GCT_SIM8060-6-0-14-00 doesn't match symbol's footprint filters (*SIM*Card*Holder*)",
+            "items": [
+                {
+                    "description": "Footprint J2",
+                    "pos": {
+                        "x": 134.0,
+                        "y": 143.9
+                    },
+                    "uuid": "aeb43a9e-885c-4c1c-843c-a14ccf21da9c"
+                }
+            ],
+            "severity": "warning",
+            "type": "footprint_filters_mismatch"
+        }
+    ],
+    "source": "capsule_lte_v2.kicad_pcb",
+    "unconnected_items": [],
+    "violations": []
+}
